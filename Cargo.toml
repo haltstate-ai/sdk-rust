@@ -1,0 +1,17 @@
+[package]
+name = "haltstate"
+version = "0.1.0"
+edition = "2021"
+
+authors = ["Krystal Unity Core"]
+description = "HaltState SDK (Rust)"
+license = "MIT"
+
+[dependencies]
+reqwest = { version = "0.11", features = ["json", "stream", "rustls-tls"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+futures-util = "0.3"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }

@@ -25,6 +25,27 @@ pub enum HaltStateError {
     ActionExpired {
         idempotency_key: String,
     },
+    #[error("action already started: {status} ({idempotency_key})")]
+    ActionAlreadyStarted {
+        status: String,
+        idempotency_key: String,
+        action: String,
+        operation_id: Option<String>,
+        outcome: Option<String>,
+    },
+    #[error("invalid governed permit: {reason}")]
+    InvalidPermit {
+        reason: String,
+    },
+    #[error(
+        "unable to confirm durable guard outcome receipt: {reason} \
+         ({idempotency_key}, report {report_id})"
+    )]
+    OutcomeReport {
+        idempotency_key: String,
+        report_id: String,
+        reason: String,
+    },
     #[error("kill switch triggered: {status}")]
     KillSwitchTriggered { status: String },
     #[error("unexpected response: {0}")]

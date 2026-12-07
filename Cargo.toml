@@ -1,11 +1,12 @@
 [package]
 name = "haltstate"
-version = "0.1.0"
+version = "0.2.0-dev.3"
 edition = "2021"
 
 authors = ["Krystal Unity Core"]
 description = "HaltState SDK (Rust)"
 license = "MIT"
+repository = "https://github.com/haltstate-ai/sdk-rust"
 
 [dependencies]
 reqwest = { version = "0.11", features = ["json", "stream", "rustls-tls"] }
@@ -15,3 +16,7 @@ serde_json = "1"
 thiserror = "1"
 futures-util = "0.3"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+uuid = { version = "=1.8.0", features = ["v4"] }
+base64 = "0.22"
+sha2 = "0.10"
+hex = "0.4"
